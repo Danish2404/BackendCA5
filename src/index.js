@@ -1,8 +1,10 @@
 require("dotenv").config();
 const express = require("express");
 const app = express();
+const userRoutes = require("./routes/userRoutes");
 
 app.use(express.json());
+app.use("/api/users", userRoutes);
 
 // TODO: Import routes
 // const userRoutes = require("./routes/userRoutes");
@@ -14,7 +16,12 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("🚀 API Launchpad is running...");
 });
-
+app.get("/api/status", (req, res) => {
+  res.json({
+    status: "success",
+    message: "API is live and working"
+  });
+});
 // TODO: Create a new route
 // Route: GET /api/status
 // Response:
